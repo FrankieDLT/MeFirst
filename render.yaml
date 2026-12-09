@@ -1,0 +1,7 @@
+# Render Blueprint. Keep a single instance: the game state lives in memory.
+services:
+  - type: web
+    name: mefirst
+    runtime: docker
+    plan: free
+    healthCheckPath: /

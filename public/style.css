@@ -1,0 +1,227 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  background: #2b1d5c;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Moving diagonal gradient. The dark veil on top keeps white text readable. */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    linear-gradient(135deg, #5b2a9d, #b0306f, #c4602d, #1f7a6d, #28509e, #5b2a9d);
+  background-size: 100% 100%, 400% 400%;
+  animation:
+    drift 30s ease-in-out infinite alternate,
+    hues 90s linear infinite;
+}
+
+@keyframes drift {
+  from { background-position: 0 0, 0% 0%; }
+  to   { background-position: 0 0, 100% 100%; }
+}
+
+@keyframes hues {
+  to { filter: hue-rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background { animation: none; }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: max(14px, env(safe-area-inset-top)) 16px 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffe45c;
+  outline-offset: 3px;
+}
+
+.counter,
+.pill {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 16px max(24px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.big {
+  width: min(75vw, 55vh, 380px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.85);
+  background: #fff;
+  color: #1c1440;
+  font-size: clamp(1.8rem, 9vw, 2.8rem);
+  font-weight: 800;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  transition: background-color 0.15s, transform 0.08s;
+}
+
+.big:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.big:disabled {
+  cursor: default;
+}
+
+.big.winner,
+.big.loser {
+  color: #fff;
+}
+
+.big.winner {
+  background: #1668f0;
+}
+
+.big.loser {
+  background: #d3212f;
+}
+
+.big.reset {
+  background: #1c1440;
+  color: #fff;
+}
+
+.status {
+  min-height: 4.5em;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.status b {
+  display: block;
+  font-size: 2.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.players {
+  font-size: 1.1rem;
+}
+
+dialog {
+  margin: auto;
+  width: min(90vw, 340px);
+  padding: 24px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: #1c1440;
+  text-shadow: none;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #8a83ad;
+  border-radius: 12px;
+  font-size: 1.6rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+.hint {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: #55507a;
+}
+
+.error {
+  min-height: 1.4em;
+  margin-top: 8px;
+  color: #b3141f;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.actions button {
+  flex: 1;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #e7e5f1;
+  color: #1c1440;
+  font-weight: 700;
+}
+
+.actions .primary {
+  background: #1c1440;
+  color: #fff;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.85);
+  text-align: center;
+}
